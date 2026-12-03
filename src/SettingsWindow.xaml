@@ -1,0 +1,38 @@
+<Window x:Class="ScreenTranslate.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="屏幕翻译设置" FontFamily="{StaticResource UiFont}" FontSize="14"
+        Background="#F8FAFC" Foreground="#1A212C" Width="430" SizeToContent="Height"
+        ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        UseLayoutRounding="True">
+    <StackPanel Margin="22,19,22,18">
+        <TextBlock Text="全局快捷键" FontWeight="SemiBold" />
+        <TextBox x:Name="ShortcutInput" AutomationProperties.Name="全局快捷键" IsReadOnly="True"
+                 PreviewKeyDown="RecordShortcut" Margin="0,5,0,0" Padding="8,5" />
+        <TextBlock Text="聚焦输入框，按住 Ctrl 或 Alt，再按字母、数字或功能键。"
+                   Margin="0,5,0,13" Foreground="#4C596B" FontSize="12" TextWrapping="Wrap" />
+
+        <TextBlock Text="翻译服务" FontWeight="SemiBold" />
+        <ComboBox x:Name="ProviderInput" AutomationProperties.Name="翻译服务" DisplayMemberPath="Value"
+                  SelectedValuePath="Key" Margin="0,5,0,13" Padding="7,4" />
+
+        <TextBlock Text="翻译目标语言" FontWeight="SemiBold" />
+        <ComboBox x:Name="TargetInput" AutomationProperties.Name="翻译目标语言" DisplayMemberPath="Name"
+                  SelectedValuePath="Code" Margin="0,5,0,13" Padding="7,4" />
+
+        <TextBlock Text="OCR.Space API 密钥（选填）" FontWeight="SemiBold" />
+        <PasswordBox x:Name="KeyInput" AutomationProperties.Name="OCR.Space API 密钥" MaxLength="128"
+                     Margin="0,5,0,0" Padding="8,5" />
+        <TextBlock Margin="0,5,0,0" Foreground="#4C596B" FontSize="12" TextWrapping="Wrap">
+            <Run Text="留空使用共享试用密钥。" />
+            <Hyperlink Click="OpenFreeKey" Foreground="#166558">申请个人免费密钥</Hyperlink>
+        </TextBlock>
+
+        <TextBlock x:Name="ErrorText" Foreground="#AF2630" FontSize="12" TextWrapping="Wrap"
+                   Visibility="Collapsed" Margin="0,12,0,0" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,17,0,0">
+            <Button IsCancel="True" Content="取消" Padding="16,5" Margin="0,0,8,0" />
+            <Button IsDefault="True" Content="保存" Padding="16,5" Click="Save" />
+        </StackPanel>
+    </StackPanel>
+</Window>

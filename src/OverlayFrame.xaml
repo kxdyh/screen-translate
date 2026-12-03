@@ -1,0 +1,30 @@
+<Window x:Class="ScreenTranslate.OverlayFrame"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="屏幕翻译选区" WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent" Topmost="True" ShowInTaskbar="False"
+        ShowActivated="False" ResizeMode="NoResize" Width="720" Height="210"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <Grid>
+        <Border BorderBrush="#C9242932" BorderThickness="3" IsHitTestVisible="False" />
+        <Border BorderBrush="#F7FAFF" BorderThickness="1" Margin="1" IsHitTestVisible="False" />
+        <Grid IsHitTestVisible="False">
+            <Rectangle Width="5" Height="5" Fill="#F7FAFF" Margin="1" HorizontalAlignment="Left" VerticalAlignment="Top" />
+            <Rectangle Width="5" Height="5" Fill="#F7FAFF" Margin="1" HorizontalAlignment="Right" VerticalAlignment="Top" />
+            <Rectangle Width="5" Height="5" Fill="#F7FAFF" Margin="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+            <Rectangle Width="5" Height="5" Fill="#F7FAFF" Margin="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+        </Grid>
+        <Grid x:Name="ResizeHandles">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="9" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="9" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="9" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="9" />
+            </Grid.ColumnDefinitions>
+        </Grid>
+    </Grid>
+</Window>
